@@ -28,3 +28,46 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+  - type: web
+    name: smart-agri-api
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: MQTT_ENABLED
+        value: "false"
+      - key: MQTT_HOST
+        sync: false
+      - key: MQTT_PORT
+        value: "1883"
+      - key: MQTT_USERNAME
+        sync: false
+      - key: MQTT_PASSWORD
+        sync: false
+      - key: MQTT_TLS
+        value: "false"
+      - key: MQTT_CLIENT_ID
+        value: smart-agri-api
+      - key: MQTT_SUBSCRIBE_TOPIC
+        value: agri/srujan-agri-team42/v1/fields/+/telemetry
+      - key: DEMO_MODE
+        value: "false"
+      - key: ADMIN_API_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: READING_STALE_SECONDS
+        value: "300"
+      - key: PREDICTION_MIN_READINGS
+        value: "3"
+      - key: PREDICTION_HISTORY_HOURS
+        value: "24"
+      - key: PREDICTION_HORIZON_HOURS
+        value: "24"
+      - key: DEMO_RAIN_MAX_MM
+        value: "200"
+      - key: DEMO_RAIN_MAX_HOURS
+        value: "72"

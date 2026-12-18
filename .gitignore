@@ -7,3 +7,8 @@ dist-ssr
 .env.*.local
 coverage
 .DS_Store
+backend/.venv/
+backend/*.db
+backend/*.sqlite
+__pycache__/
+.pytest_cache/
